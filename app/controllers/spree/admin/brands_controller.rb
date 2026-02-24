@@ -6,7 +6,8 @@ module Spree
       def permitted_resource_params
         params.require(:brand).permit(
           :name,
-          :description
+          :description,
+          :logo
         )
       end
     end
