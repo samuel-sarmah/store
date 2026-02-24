@@ -96,6 +96,7 @@ Rails.application.config.after_initialize do
 
   # Admin partials
   # Spree.admin.partials.product_form << 'spree/admin/products/custom_section'
+  Spree.admin.partials.product_form_sidebar << "spree/admin/products/brand_field"
 
   # Role-based permissions
   # Configure which permission sets are assigned to each role
