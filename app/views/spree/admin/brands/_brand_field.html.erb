@@ -1,0 +1,13 @@
+<div class="card mb-6">
+    <div class="card-header">
+        <h5 class="card-title">
+            <%= Spree.t(:brand) %>
+        </h5>
+    </div>
+    <div class="card-body">
+        <%= f.spree_select :brand_id,
+            Spree::Brand.order(:name).pluck(:name, :id),
+            { include_blank: true, label: Spree.t(:brand) }
+        %>
+    </div>
+</div>
