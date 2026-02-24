@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_24_080618) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_24_100513) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1039,7 +1039,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_24_080618) do
     t.integer "variant_count", default: 0, null: false
     t.integer "classification_count", default: 0, null: false
     t.integer "total_image_count", default: 0, null: false
+    t.integer "brand_id"
     t.index ["available_on"], name: "index_spree_products_on_available_on"
+    t.index ["brand_id"], name: "index_spree_products_on_brand_id"
     t.index ["classification_count"], name: "index_spree_products_on_classification_count"
     t.index ["deleted_at"], name: "index_spree_products_on_deleted_at"
     t.index ["discontinue_on"], name: "index_spree_products_on_discontinue_on"
