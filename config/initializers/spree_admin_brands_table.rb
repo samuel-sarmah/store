@@ -24,4 +24,12 @@ Rails.application.config.after_initialize do
     filterable: true,
     default: false,
     position: 30
+
+  Spree.admin.tables.brands.add :description,
+    label: :description,
+    type: :string,
+    sortable: false,
+    filterable: true,
+    default: true,
+    position: 15
 end
