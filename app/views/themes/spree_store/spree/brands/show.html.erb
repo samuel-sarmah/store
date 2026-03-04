@@ -1,0 +1,40 @@
+<div class="page-container py-8">
+    <%# Brand Header%>
+    <div class="flex flex-col md:flex-row gap-8 mb-12">
+        <% if @brand.logo.attached? %>
+            <div class="w-32 h-32 bg-accent rounded-lg flex-shrink-0">
+                <%= spree_image_tag @brand.logo,
+                    width: 128,
+                    height: 123,
+                    class: 'w-full h-full object-contain p-4',
+                    alt: @brand.name %>
+            </div>
+        <% end %>
+        <div>
+            <h1 class="text-2xl lg:text-3xl font-medium mb-4">
+                <%= @brand.name%>
+            </h1>
+
+            <% if @brand.description.present? %>
+                <div class="prose max-w-none text-neutral-600">
+                    <%= @brand.description %>
+                </div>
+            <% end %>
+        </div>
+    </div>
+
+    <%# Products Grid %>
+    <% if @products.any? %>
+        <h2 class="text-xl font-medium mb-6">
+            <%= Spree.t(:products_by_brand, brand: @brand.name) %>
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <%= render 'spree/shared/products', products: @products %>
+        </div>
+    <% else %>
+        <p class="text-neutral-600">
+            <%= Spree.t(:no_products_found) %>
+        </p>
+    <% end %>
+</div>

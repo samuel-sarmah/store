@@ -1,0 +1,22 @@
+<%= link_to spree.brand_path(brand),
+    class: 'block group',
+    data: { turbo_frame: '_top' } do %>
+    <div class="aspect-square bg-accent rounded-lg overflow-hidden mb-3">
+        <% if brand.logo.attached? %>
+            <%= spree_image_tag brand.logo,
+                width: 300,
+                height: 300,
+                class: 'w-full h-full object-contain p-6 group-hover:scale-105 transition-transform',
+                alt: brand.name %>
+        <% else %>
+            <div class="w-full h-full flex items-center justify-center">
+                <span class="text-4xl font-medium text-neutral-400">
+                    <%= brand.name.first.upcase %>
+                </span>
+            </div>
+        <% end %>
+    </div>
+    <h2 class="font-medium group-hover:text-primary transition-colors">
+        <%= brand.name %>
+    </h2>
+<% end %>

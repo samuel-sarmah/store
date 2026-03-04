@@ -1,0 +1,17 @@
+<div class="page-container py-8">
+    <h1 class="text-2xl lg:text-3xl font-medium mb-8">
+        <%= Spree.t(:brands) %>
+    </h1>
+
+    <% if @brands.any? %>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <% @brands.each do |brand| %>
+                <%= render 'brand_card', brand: brand %>
+            <% end %>
+        </div>
+    <% else %>
+        <p class="text-neutral-600">
+            <%= Spree.t(:no_brands_found) %>
+        </p>
+    <% end %>
+</div>
