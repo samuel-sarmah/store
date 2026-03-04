@@ -29,4 +29,6 @@
 
 en:
   spree:
-    brand: Brand
+    brands: Brands
+    no_brands_found: No brands found.
+    products_by_brand: "Products by %{brand}"
