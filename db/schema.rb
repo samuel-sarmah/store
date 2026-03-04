@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_24_100513) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_01_055330) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -774,6 +774,73 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_24_100513) do
     t.index ["store_id"], name: "index_spree_orders_on_store_id"
     t.index ["token"], name: "index_spree_orders_on_token"
     t.index ["user_id", "created_by_id"], name: "index_spree_orders_on_user_id_and_created_by_id"
+  end
+
+  create_table "spree_page_blocks", force: :cascade do |t|
+    t.bigint "section_id", null: false
+    t.string "name", null: false
+    t.integer "position", default: 1, null: false
+    t.string "type", null: false
+    t.integer "page_links_count", default: 0
+    t.text "preferences"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.index ["deleted_at"], name: "index_spree_page_blocks_on_deleted_at"
+    t.index ["section_id", "position"], name: "index_spree_page_blocks_on_section_w_position"
+    t.index ["section_id"], name: "index_spree_page_blocks_on_section_id"
+  end
+
+  create_table "spree_page_links", force: :cascade do |t|
+    t.string "parent_type"
+    t.bigint "parent_id"
+    t.string "linkable_type"
+    t.bigint "linkable_id"
+    t.string "label"
+    t.string "url"
+    t.boolean "open_in_new_tab", default: false
+    t.integer "position", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["linkable_type", "linkable_id"], name: "index_spree_page_links_on_linkable"
+    t.index ["parent_type", "parent_id", "position"], name: "index_spree_page_links_parent_with_position"
+    t.index ["parent_type", "parent_id"], name: "index_spree_page_links_on_parent"
+  end
+
+  create_table "spree_page_sections", force: :cascade do |t|
+    t.string "pageable_type", null: false
+    t.bigint "pageable_id", null: false
+    t.string "type", null: false
+    t.string "name", null: false
+    t.integer "position", default: 1, null: false
+    t.integer "page_links_count", default: 0
+    t.text "preferences"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.index ["pageable_id", "pageable_type", "position"], name: "index_spree_page_sections_on_pageable_w_position"
+    t.index ["pageable_type", "pageable_id"], name: "index_spree_page_sections_on_pageable"
+  end
+
+  create_table "spree_pages", force: :cascade do |t|
+    t.string "pageable_type", null: false
+    t.bigint "pageable_id", null: false
+    t.string "type", null: false
+    t.string "slug"
+    t.string "name", null: false
+    t.string "meta_title"
+    t.string "meta_description"
+    t.string "meta_keywords"
+    t.bigint "parent_id"
+    t.text "preferences"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.index ["pageable_id", "name"], name: "index_spree_pages_on_pageable_id_and_name"
+    t.index ["pageable_id", "pageable_type", "type"], name: "index_spree_pages_on_pageable_id_and_pageable_type_and_type"
+    t.index ["pageable_id", "pageable_type"], name: "index_spree_pages_on_pageable_id_and_pageable_type"
+    t.index ["pageable_type", "pageable_id"], name: "index_spree_pages_on_pageable"
+    t.index ["parent_id"], name: "index_spree_pages_on_parent_id"
   end
 
   create_table "spree_payment_capture_events", force: :cascade do |t|
@@ -1683,6 +1750,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_24_100513) do
     t.text "storefront_custom_code_head"
     t.text "storefront_custom_code_body_start"
     t.text "storefront_custom_code_body_end"
+    t.integer "page_links_count", default: 0, null: false
     t.index ["code"], name: "index_spree_stores_on_code", unique: true
     t.index ["default"], name: "index_spree_stores_on_default"
     t.index ["deleted_at"], name: "index_spree_stores_on_deleted_at"
@@ -1838,6 +1906,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_24_100513) do
     t.index ["pretty_name"], name: "index_spree_taxons_on_pretty_name"
     t.index ["rgt"], name: "index_spree_taxons_on_rgt"
     t.index ["taxonomy_id"], name: "index_taxons_on_taxonomy_id"
+  end
+
+  create_table "spree_themes", force: :cascade do |t|
+    t.string "name"
+    t.bigint "store_id", null: false
+    t.boolean "default", default: false, null: false
+    t.boolean "ready", default: true
+    t.string "type", default: "Spree::Themes::Default", null: false
+    t.bigint "parent_id"
+    t.text "preferences"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.index ["deleted_at"], name: "index_spree_themes_on_deleted_at"
+    t.index ["parent_id"], name: "index_spree_themes_on_parent_id"
+    t.index ["store_id", "default"], name: "index_spree_themes_on_store_id_and_default"
+    t.index ["store_id"], name: "index_spree_themes_on_store_id"
   end
 
   create_table "spree_trackers", force: :cascade do |t|

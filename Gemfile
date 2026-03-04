@@ -66,6 +66,7 @@ gem "spree", ">= 5.3.0.rc1"
 gem "spree_emails", ">= 5.3.0.rc1"
 gem "spree_sample", ">= 5.3.0.rc1"
 gem "spree_admin", ">= 5.3.0.rc1"
+gem "spree_storefront", ">= 5.3.0.rcl"
 gem "spree_i18n"
 
 group :development, :test do
